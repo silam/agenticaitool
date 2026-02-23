@@ -1,6 +1,6 @@
 import google.generativeai as genai
 
-genai.configure(api_key="AIzaSyDhRlz2xkBU5bpG6v05bjHVNR-dXtx-bkU")
+genai.configure(api_key="NONE")
 
 
 MODEL="gemini-2.5-flash"
@@ -136,6 +136,7 @@ Return your final answer explicitly as: "FINAL: <answer>"
         # detect tool call
         tool_call = None
         parts = response.candidates[0].content.parts
+        print(f"\nParts={parts}")
         for part in parts:
             if hasattr(part, "function_call"):
                 tool_call = part.function_call
@@ -222,7 +223,7 @@ def multi_agent(goal):
     results = []
     last_result = None
     for step in steps:
-        print(f"\n=== WORKER executing: {step} ===")
+        print(f"\n=== WORKER executing step: {step} ===")
         result = agent_loop(step)
         last_result = result
         results.append(result)
